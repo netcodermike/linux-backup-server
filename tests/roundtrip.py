@@ -16,6 +16,8 @@ with tempfile.TemporaryDirectory() as tmp:
         first=run('backup',base,str(source));run('backup',base,str(source))
         assert len(list((root/'data/objects').iterdir()))==1,'unchanged file not deduplicated'
         (source/'file.txt').write_text('second revision');second=run('backup',base,str(source))
+        assert run('verify',base,first)=='Snapshot verified'
+        assert not (root/'first').exists()
         run('restore',base,first,str(root/'first'));run('restore',base,second,str(root/'second'))
         assert (root/'first/file.txt').read_text()=='first revision'
         assert (root/'second/file.txt').read_text()=='second revision'
